@@ -1,0 +1,33 @@
+name: SportApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  SportApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: SportApp
+        excludes:
+          - Web
+      # Web 目录以"文件夹引用"方式打进 App，保留目录结构
+      - path: SportApp/Web
+        type: folder
+        buildPhase: resources
+    info:
+      path: SportApp/Info.plist
+      properties:
+        CFBundleDisplayName: 运动打卡
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sportapp
+        TARGETED_DEVICE_FAMILY: "1,2"
